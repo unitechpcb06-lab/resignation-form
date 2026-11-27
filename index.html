@@ -26,6 +26,7 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:8px;bac
 <p class="sub">กรอกข้อมูล แล้วกดสร้าง PDF (HRDHR06A · 2 หน้า)</p>
 <label for="name">ชื่อ-นามสกุล 姓名</label><input id="name" required placeholder="เช่น นางสาวสมใจ ใจดี">
 <label for="code">รหัสพนักงาน 工號</label><input id="code" required placeholder="เช่น 6900123">
+<div class="row"><div><label for="dept">แผนก 部門 <small>(ไม่ใส่ก็ได้)</small></label><input id="dept" placeholder="เช่น PD2"></div><div><label for="pos">ตำแหน่ง 職位 <small>(ไม่ใส่ก็ได้)</small></label><input id="pos" placeholder="เช่น พนักงานฝ่ายผลิต"></div></div>
 <label for="start">วันที่เริ่มงาน 入職時間</label><input id="start" type="date" required>
 <label for="end">วันที่คาดว่าจะลาออก 預計離職日 <small>(ไม่ใส่ก็ได้)</small></label><input id="end" type="date">
 <label>กะ 班别 <small>(ไม่เลือกก็ได้)</small></label>
@@ -93,6 +94,8 @@ async function build(){
    p.drawText(s,{x:center?x-w/2:x,y:H-top,size:sz,font:f,color:c});};
  // name: fit into cell 116..342
  let ns=12;while(f.widthOfTextAtSize(name,ns)>222&&ns>7)ns-=.5;t(name,120,143,ns,false);
+ const fit=(s,x,top,maxw,size)=>{if(!s)return;let z=size;while(f.widthOfTextAtSize(s,z)>maxw&&z>6)z-=.5;t(s,x,top,z,true);};
+ fit($('dept').value.trim(),314,108,56,11);fit($('pos').value.trim(),181,108,128,11);
  let cs=12;while(f.widthOfTextAtSize(code,cs)>100&&cs>7)cs-=.5;t(code,528,108,cs,true);
  const d=(v,xs)=>{const q=parts(v);if(!q)return;t(q.y,xs[0],172,9,true);t(String(q.m).padStart(2,'0'),xs[1],172,9,true);t(String(q.d).padStart(2,'0'),xs[2],172,9,true);};
  d($('start').value,[201,234,270]);
@@ -131,7 +134,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();msg.className='msg
   show(r.url);}
  catch(err){msg.className='msg err';msg.textContent=err.message;}});
 $('pv').addEventListener('click',async()=>{msg.className='msg';try{const r=await build();show(r.url);msg.textContent='';}catch(err){msg.className='msg err';msg.textContent=err.message;}});
-$('clr').addEventListener('click',()=>{['name','code','start','end','key','badge','other','wdate'].forEach(k=>$(k).value='');document.querySelectorAll('#f input[type=checkbox]').forEach(i=>i.checked=false);document.querySelectorAll('#f input[type=radio][value=""]').forEach(i=>i.checked=true);msg.textContent='';$('name').focus();});
+$('clr').addEventListener('click',()=>{['name','code','dept','pos','start','end','key','badge','other','wdate'].forEach(k=>$(k).value='');document.querySelectorAll('#f input[type=checkbox]').forEach(i=>i.checked=false);document.querySelectorAll('#f input[type=radio][value=""]').forEach(i=>i.checked=true);msg.textContent='';$('name').focus();});
 }
 </script>
 </body></html>
